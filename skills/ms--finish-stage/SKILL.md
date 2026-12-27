@@ -1,5 +1,5 @@
 ---
-name: finish-stage
+name: ms--finish-stage
 description: Finish the work of a chat - check it, open one pull request in each repository, propose squash or rebase, merge on the owner's word, sync main, clean up
 argument-hint: '[squash | rebase]'
 disable-model-invocation: true

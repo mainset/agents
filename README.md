@@ -9,10 +9,10 @@ The rules and skills that AI agents, and people, follow in [mainset](https://mai
 | [tests-first](rules/tests-first.md)         | Scenarios, then tests, then code. 95% coverage in every changed file  |
 | [contributing](rules/contributing.md)       | Branches, worktrees, commits, one pull request for a chat, the merge  |
 
-| Skill                                           | What it does                                                             |
-| ----------------------------------------------- | ------------------------------------------------------------------------ |
-| [/start-feature](skills/start-feature/SKILL.md) | Takes a rough request apart, questions it, writes the plan, builds it    |
-| [/finish-stage](skills/finish-stage/SKILL.md)   | Checks the work, opens the pull requests, merges when told to, cleans up |
+| Skill                                                   | What it does                                                             |
+| ------------------------------------------------------- | ------------------------------------------------------------------------ |
+| [/ms--start-feature](skills/ms--start-feature/SKILL.md) | Takes a rough request apart, questions it, writes the plan, builds it    |
+| [/ms--finish-stage](skills/ms--finish-stage/SKILL.md)   | Checks the work, opens the pull requests, merges when told to, cleans up |
 
 ## In a repository
 
