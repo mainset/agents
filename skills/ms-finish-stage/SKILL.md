@@ -13,6 +13,8 @@ The rules are in `AGENTS.md`, "Contributing". This is how to follow them, in thr
 2. **Merge:** when the owner says so, in their own words or with `merge` in the arguments.
 3. **Run an action:** only the one the owner asks for.
 
+With `merge`, go on to part 2 without stopping, unless something is left for the owner to decide.
+
 ## 1. Publish
 
 1. **Check.** Everything `AGENTS.md` lists under "Before a pull request". Of the tests, only those of what changed; what passed and hasn't changed since isn't run again. Each scenario of the stage has its test. Fix what fails. If you can't, stop here and show the output.
@@ -58,7 +60,7 @@ What the owner finds in the review is fixed with new commits in the same pull re
 5. **Clean up,** on GitHub and here: branches, worktrees, dev servers and containers of this work, with those of your agents. Then look at `git worktree list` and `git branch -vv` in each repository, for what other chats left behind:
    - **Remove** a worktree and its branch when its pull request is merged (`gh pr list --head <branch> --state merged`), it has no commit that came after the merge, and `git status` in it is empty. It doesn't matter who made it.
    - **Leave, and name in the report,** everything else: work that isn't merged or committed, and a branch without commits or a pull request, because a chat may have just started there.
-   - Use `git worktree remove` without `--force`: it refuses when something would be lost. The branch needs `git branch -D`: after a squash, Git doesn't see that it's merged.
+   - Use `git worktree remove` without `--force`: it refuses when changes would be lost, but not for files Git ignores. Look at `git status --ignored` first: if there is more than `node_modules`, builds and caches, leave it and name it in the report. The branch needs `git branch -D`: after a squash, Git doesn't see that it's merged.
 6. **Stop, and report,** short: what is merged, what was cleaned up and what stayed, what is merged but not out yet, what is left, and what you recommend next.
 
 Don't deploy, publish or release, and don't ask about it: the owner often starts the next feature first.
