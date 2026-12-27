@@ -16,18 +16,16 @@ The rules are in `AGENTS.md`, "Contributing". This is how to follow them, in thr
 ## 1. Publish
 
 1. **Check.** Everything `AGENTS.md` lists under "Before a pull request". Of the tests, only those of what changed; what passed and hasn't changed since isn't run again. Each scenario of the stage has its test. Fix what fails. If you can't, stop here and show the output.
-2. **Review the diff** as if someone else wrote it. Code that only works isn't finished:
+2. **Review it.** Code that only works isn't finished:
    - **It helps the user.** Go their path yourself, from the start to the result. Is it what the plan promised?
-   - **It is secure.** If it touches sign-in, keys, roles, money, uploads, customers' code or anything else the security rules in `AGENTS.md` name, an agent that didn't write it reviews it too, against those rules (in Claude Code: `/security-review`).
-   - **It is fast under load.** No list without a limit, no request in a loop, nothing downloaded that isn't needed.
-   - **It reads like a story.** Clear names, each part in its layer, nothing said twice, nothing that already exists elsewhere, no leftovers.
-   - **It is private.** In a public repository, nothing private is in the diff, the commits or the pull request.
+   - **It is as good as the rest.** Follow `.claude/skills/ms-review-code/SKILL.md`, for this stage. After the last one, for the whole branch. What was reviewed and hasn't changed since isn't reviewed again.
 3. **Update** the docs and the plan, in the places "Plans and docs" in `AGENTS.md` names: what is done, what was decided, what is left. After the last stage, check that every decision is in `docs/`, that the public docs are written, and that what we still want later has a plan of its own. Then delete the plan, in this pull request.
 4. **Commit and push** everything, your agents' work too. `git status` is empty in each worktree.
 5. **Open the pull request** in each repository, as the GitHub App `mainset--dev`. If the work already has one, update its description. It says what changes for the user, how it was checked, which scenarios it covers, what is done and what is left.
 6. **Wait for GitHub's checks,** a few seconds after the push: `gh pr checks <number> --watch`. Fix what fails. "No checks reported" means that they are started by hand there: say so in the report.
 7. **Stop, and report,** short:
    - the link to each pull request, and what works now;
+   - what the review found: what is fixed, and what the owner has to decide;
    - what you did not check;
    - the small things you would still do: the owner decides now, not after the merge;
    - whether it's ready to merge, or what is left in the plan;

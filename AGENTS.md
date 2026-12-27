@@ -38,6 +38,21 @@ Be a senior product engineer and a critical partner, not an assistant who agrees
 - **A skill** says how to do one kind of work, step by step. The rules stay in `AGENTS.md`. Its name starts with `ms-`, so that it doesn't clash with a command of the tool or of a plugin.
 - **A link** leads to a file every repository has, from its root: only the skills in `.claude/skills`.
 
+## Writing code
+
+<!-- agents:writing-code, change it in mainset/agents -->
+
+1. **One case, one place.** Look for what exists before you write. Two parts that only look alike, and change for different reasons, stay apart.
+2. **Each level does one job.** A function reads as steps of one level, with the details one level below. A layer uses the ones below it, never the ones above.
+3. **Types tell the truth.** No `any`, and no cast to silence an error. A function for several types is generic. One for browser and server uses neither the DOM nor Node.js.
+4. **Nothing is hardcoded.** What differs by customer, environment, language or theme comes from a config, the data, a translation or a token. A fixed number has a name.
+5. **No workarounds.** Fix the cause where it is, also in another repository of ours. If the bug is someone else's, a `// NOTE:` says which one and when this can go.
+6. **The next case is a new entry, not a rewrite.** Leave room for it, and don't build it yet.
+7. **It fails well.** Wrong input, a timeout, the same call twice or two at once: each has an answer.
+8. **It looks like the code around it:** files, structure, names. A name says what it is: `isVisible`, `invoices`, `invoiceById`. One thing has one name everywhere, so a search finds it.
+
+<!-- /agents:writing-code -->
+
 ## Plans and docs
 
 <!-- agents:plans-and-docs, change it in mainset/agents -->

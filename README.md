@@ -6,14 +6,16 @@ The rules and skills that AI agents, and people, follow in [mainset](https://mai
 | ------------------------------------------- | -------------------------------------------------------------------- |
 | [who-we-are](rules/who-we-are.md)           | What mainset makes, and what good code is to us                      |
 | [working-with-us](rules/working-with-us.md) | A critical partner: starts from the user, questions the request      |
+| [writing-code](rules/writing-code.md)       | What good code is, while writing it and in its review                |
 | [tests-first](rules/tests-first.md)         | Plan, scenarios, tests, code. How much of a changed file is covered  |
 | [plans-and-docs](rules/plans-and-docs.md)   | Where a feature's plan and the docs are, and how long they stay      |
 | [contributing](rules/contributing.md)       | Branches, worktrees, commits, one pull request for a chat, the merge |
 
-| Skill                                                 | What it does                                                             |
-| ----------------------------------------------------- | ------------------------------------------------------------------------ |
-| [/ms-start-feature](skills/ms-start-feature/SKILL.md) | Takes a rough request apart, questions it, writes the plan, builds it    |
-| [/ms-finish-stage](skills/ms-finish-stage/SKILL.md)   | Checks the work, opens the pull requests, merges when told to, cleans up |
+| Skill                                                 | What it does                                                                |
+| ----------------------------------------------------- | --------------------------------------------------------------------------- |
+| [/ms-start-feature](skills/ms-start-feature/SKILL.md) | Takes a rough request apart, questions it, writes the plan, builds it       |
+| [/ms-review-code](skills/ms-review-code/SKILL.md)     | Someone who didn't write it compares it with `main`, and sorts the findings |
+| [/ms-finish-stage](skills/ms-finish-stage/SKILL.md)   | Checks the work, opens the pull requests, merges when told to, cleans up    |
 
 ## In a repository
 
