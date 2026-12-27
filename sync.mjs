@@ -16,26 +16,36 @@ Fills the blocks between "agents:" markers in the repository's AGENTS.md, and co
 // `<!-- agents:contributing, change it in mainset/agents -->` … `<!-- /agents:contributing -->`
 const START = /^<!-- agents:([a-z-]+)\b.*-->$/;
 const END = /^<!-- \/agents:([a-z-]+) -->$/;
+// A line that was meant as one of them. If it isn't, its block would stay old without a word
+const LIKE_A_MARKER = /^\s*<!--\s*\/?agents:/i;
+
+/** Every file below the folder, without the hidden ones: `.DS_Store` isn't a part of a skill */
+function listFiles(folder) {
+  return readdirSync(folder, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile() && !entry.name.startsWith('.'))
+    .map((entry) => join(entry.parentPath, entry.name));
+}
 
 function readShared(source) {
   const rules = new Map(
-    readdirSync(join(source, 'rules')).map((file) => [
-      basename(file, '.md'),
-      readFileSync(join(source, 'rules', file), 'utf8').trim(),
-    ]),
+    readdirSync(join(source, 'rules'))
+      .filter((file) => file.endsWith('.md'))
+      .map((file) => [
+        basename(file, '.md'),
+        readFileSync(join(source, 'rules', file), 'utf8').trim(),
+      ]),
   );
-  const skills = readdirSync(join(source, 'skills'), {
-    recursive: true,
+  const skills = listFiles(join(source, 'skills')).map((path) => ({
+    path: relative(source, path),
+    content: readFileSync(path),
+  }));
+  const skillFolders = readdirSync(join(source, 'skills'), {
     withFileTypes: true,
   })
-    .filter((entry) => entry.isFile())
-    .map((entry) => join(entry.parentPath, entry.name))
-    .map((path) => ({
-      path: relative(source, path),
-      content: readFileSync(path, 'utf8'),
-    }));
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => join('skills', entry.name));
 
-  return { rules, skills };
+  return { rules, skills, skillFolders };
 }
 
 function fillBlocks(text, rules) {
@@ -63,6 +73,10 @@ function fillBlocks(text, rules) {
       if (end !== open)
         throw new Error(`the block "${end}" is closed, but was not opened`);
       open = undefined;
+    } else if (LIKE_A_MARKER.test(line)) {
+      throw new Error(
+        `this is not a marker: ${line.trim()} (look at the name, the spaces and the line's end)`,
+      );
     } else if (!open) {
       lines.push(line);
     }
@@ -75,7 +89,7 @@ function fillBlocks(text, rules) {
   };
 }
 
-function planRepository(folder, { rules, skills }) {
+function planRepository(folder, { rules, skills, skillFolders }) {
   const agentsPath = join(folder, 'AGENTS.md');
   let filled;
   try {
@@ -85,20 +99,26 @@ function planRepository(folder, { rules, skills }) {
   }
 
   const files = [
-    { path: agentsPath, content: filled.text },
+    { path: agentsPath, content: Buffer.from(filled.text) },
     ...skills.map(({ path, content }) => ({
       path: join(folder, '.claude', path),
       content,
     })),
   ];
+  const shared = new Set(files.map(({ path }) => path));
 
   return {
     agentsPath,
     missing: filled.missing,
     changes: files.filter(
       ({ path, content }) =>
-        !existsSync(path) || readFileSync(path, 'utf8') !== content,
+        !existsSync(path) || !readFileSync(path).equals(content),
     ),
+    leftovers: skillFolders
+      .map((skill) => join(folder, '.claude', skill))
+      .filter((skill) => existsSync(skill))
+      .flatMap(listFiles)
+      .filter((path) => !shared.has(path)),
   };
 }
 
@@ -141,9 +161,18 @@ export function run(
     }
     log(`${check ? 'differs' : 'written'}: ${path}`);
   }
-  if (changes.length === 0) log('Everything is up to date.');
 
-  return check && changes.length > 0 ? 1 : 0;
+  // NOTE: never deleted here: somebody may have put the file there on purpose
+  const leftovers = plans.flatMap((plan) => plan.leftovers);
+  for (const path of leftovers)
+    log(`not shared any more, remove it by hand: ${path}`);
+
+  const upToDate = changes.length === 0 && leftovers.length === 0;
+  if (upToDate) log('Everything is up to date.');
+
+  return check && !upToDate ? 1 : 0;
 }
 
-if (import.meta.main) process.exitCode = run(process.argv.slice(2));
+// NOTE: an older Node.js has no `import.meta.main`. With `undefined` the script has to run too:
+// otherwise it does nothing there and looks as if it had worked
+if (import.meta.main !== false) process.exitCode = run(process.argv.slice(2));

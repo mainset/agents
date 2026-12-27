@@ -50,7 +50,7 @@ The skills go to `.claude/skills`. Other skills there stay.
 
    It takes several folders too, and `--check` only lists what differs. A small change of words can wait for the repository's next pull request.
 
-A text that was changed by hand between the markers is overwritten: the diff of the pull request shows it. A skill that is renamed or removed here has to be removed in the repositories by hand.
+A text that was changed by hand between the markers is overwritten: the diff of the pull request shows it. The script deletes nothing: it names a file that a shared skill no longer has, but it can't see that a whole skill was renamed or removed here. Remove both by hand.
 
 ## Use it yourself
 

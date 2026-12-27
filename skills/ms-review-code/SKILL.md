@@ -11,6 +11,8 @@ If nothing is written above, review the work of this chat. Code that only works 
 
 ## 1. What is reviewed
 
+Commits, so commit first: the reviewer doesn't see what is only in the folder.
+
 - **After a stage:** the commits of that stage.
 - **After the last stage:** the whole branch, because stages also affect each other: `git fetch origin && git diff origin/main...HEAD`.
 - **A branch or a pull request that isn't of this chat:** compared with `main` in the same way. Only report: change nothing, and write nothing on GitHub unless the owner asks for it.
@@ -46,8 +48,8 @@ Read the changed files as a whole, and the code that calls them, not only the di
 
 Check each one yourself. A wrong one is refused, with the reason.
 
-- **Fix now:** a bug, a risk or a broken rule in what this work wrote or changed.
-- **The owner's decision:** it changes the plan, something others already use, or adds an abstraction that other code would have to use.
+- **Fix now:** a bug, a risk or a broken rule in what this work wrote or changed, and whatever it broke elsewhere.
+- **The owner's decision:** it changes the plan, something others already use, or adds an abstraction that other code would have to use. Also a bug or a security hole that was there before: the owner hears about it now, even if it's fixed later.
 - **Later:** an improvement of code that this work didn't touch. Name it, don't make it: a review that repairs everything around it never ends.
 
 ## 6. Fix

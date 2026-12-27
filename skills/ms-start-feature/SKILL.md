@@ -71,7 +71,7 @@ Commit it. In the chat, give a short summary with a link to the file, then stop 
 3. Split work between agents when the parts don't depend on each other, each in its own worktree. Check their work yourself: read what they changed, run the tests of that, and don't pass on what you haven't seen.
 4. In the same stage, write in `docs/` why it is built this way. A decision says what was weighed, and what would make us choose again.
 5. Update the plan in the same commits: what is done, what is left, what was decided on the way. When a decision comes up that the plan doesn't have, and it is expensive to change later, ask.
-6. After a stage, review it (`.claude/skills/ms-review-code/SKILL.md`), then commit and push it. The first one opens the pull request; each later one updates its description: what is done and what is left. Then stop and report. If the owner asked to go on by yourself, bring in `main` and start the next stage on the same branch, until something needs the owner.
+6. After a stage, commit it, review it (`.claude/skills/ms-review-code/SKILL.md`), and push it with the fixes. The first one opens the pull request; each later one updates its description: what is done and what is left. Then stop and report. If the owner asked to go on by yourself, bring in `main` and start the next stage on the same branch, until something needs the owner.
 7. When the last stage is done, write the public docs: how to use it, in every language they have. A stage that people can use before that gets its part of them with its own merge.
 
 How to finish, when it's merged, and when the plan is deleted: `.claude/skills/ms-finish-stage/SKILL.md`.

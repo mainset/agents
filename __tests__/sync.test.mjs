@@ -58,6 +58,24 @@ beforeEach(() => {
 afterEach(() => rmSync(folder, { recursive: true }));
 
 describe('the rules', () => {
+  it('are filled in every repository given', () => {
+    const old = FILLED.replace('first', 'later');
+    const [app, site] = [repository('app', old), repository('site', old)];
+
+    assert.equal(sync(app, site), 0);
+    assert.equal(read('app/AGENTS.md'), FILLED);
+    assert.equal(read('site/AGENTS.md'), FILLED);
+    assert.equal(read('site/.claude/skills/start/SKILL.md'), 'Start.\n');
+  });
+
+  it('are only the Markdown files', () => {
+    write(join(source, 'rules/.DS_Store'), 'Finder');
+    const app = repository('app', FILLED);
+
+    sync(app);
+    assert.match(output, /has no block for: who\n/);
+  });
+
   it('fills a marked block, and leaves what is around it', () => {
     const app = repository(
       'app',
@@ -103,6 +121,48 @@ describe('the rules', () => {
 });
 
 describe('the skills', () => {
+  it('keep a file that is not text as it is', () => {
+    const picture = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0xff, 0x00, 0xfe]);
+    writeFileSync(join(source, 'skills/start/picture.png'), picture);
+    const app = repository('app', FILLED);
+
+    sync(app);
+    assert.deepEqual(
+      readFileSync(join(app, '.claude/skills/start/picture.png')),
+      picture,
+    );
+    assert.equal(sync('--check', app), 0);
+  });
+
+  it('come without the hidden files of the computer', () => {
+    write(join(source, 'skills/.DS_Store'), 'Finder');
+    write(join(source, 'skills/start/.DS_Store'), 'Finder');
+    const app = repository('app', FILLED);
+
+    sync(app);
+    assert.deepEqual(
+      readdirSync(join(app, '.claude/skills'), { recursive: true }).filter(
+        (file) => file.includes('.DS'),
+      ),
+      [],
+    );
+  });
+
+  it('name a file that the shared skill no longer has, and leave it to a person', () => {
+    const app = repository('app', FILLED);
+    sync(app);
+    write(join(app, '.claude/skills/start/old.md'), 'Old.\n');
+
+    assert.equal(sync(app), 0);
+    assert.match(
+      output,
+      /not shared any more, remove it by hand: .*start\/old\.md/,
+    );
+    assert.doesNotMatch(output, /up to date/);
+    assert.equal(read('app/.claude/skills/start/old.md'), 'Old.\n');
+    assert.equal(sync('--check', app), 1);
+  });
+
   it('are copied with all of their files', () => {
     const app = repository('app', FILLED);
 
@@ -167,6 +227,22 @@ describe('a mistake', () => {
       `${OPEN_TESTS}\n\n<!-- agents:who -->\n<!-- /agents:who -->\n`,
       /"tests" is not closed/,
     ],
+    'a block that is closed by the end of another one': [
+      `${OPEN_TESTS}\n\n<!-- /agents:who -->\n`,
+      /"who" is closed, but was not opened/,
+    ],
+    'a marker with a mistake in it': [
+      '<!-- agents:Tests -->\n<!-- /agents:Tests -->\n',
+      /is not a marker: <!-- agents:Tests -->/,
+    ],
+    'an end with a mistake in it': [
+      `${OPEN_TESTS}\n<!-- /agents:tests, the end -->\n`,
+      /is not a marker/,
+    ],
+    'a marker in a file with Windows line ends': [
+      `${OPEN_TESTS}\r\n<!-- /agents:tests -->\r\n`,
+      /is not a marker/,
+    ],
     'an end without a start': [
       'Text\n\n<!-- /agents:tests -->\n',
       /"tests" is closed, but was not opened/,
@@ -224,8 +300,26 @@ describe('this repository', () => {
       const text = readFileSync(join(ROOT, 'rules', rule), 'utf8');
       for (const [, link] of text.matchAll(/\]\((?!https:)([^)]+)\)/g)) {
         assert.match(link, /^\.claude\/skills\//, `${rule}: ${link}`);
-        assert.ok(existsSync(join(ROOT, link)), `${rule}: ${link}`);
       }
     }
+  });
+
+  it('names only skills that are there, in the rules and in the skills', () => {
+    const texts = ['rules', 'skills'].flatMap((name) =>
+      readdirSync(join(ROOT, name), { recursive: true })
+        .filter((file) => file.endsWith('.md'))
+        .map((file) => join(name, file)),
+    );
+    const named = texts.flatMap((file) =>
+      [
+        ...readFileSync(join(ROOT, file), 'utf8').matchAll(
+          /\.claude\/skills\/[\w./-]+\.md/g,
+        ),
+      ].map(([path]) => ({ file, path })),
+    );
+
+    assert.ok(named.length > 0);
+    for (const { file, path } of named)
+      assert.ok(existsSync(join(ROOT, path)), `${file}: ${path}`);
   });
 });

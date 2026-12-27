@@ -148,6 +148,8 @@ When something needs the owner, give the exact steps: where to click or on which
 
 <!-- /agents:contributing -->
 
+Here there is nothing to install, and no hook checks a commit: look at the length of its lines yourself.
+
 ### Before a pull request
 
 - `node sync.mjs .` and `pnpm test:changed`.
