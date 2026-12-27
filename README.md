@@ -4,7 +4,7 @@ The rules and skills that AI agents, and people, follow in [mainset](https://mai
 
 | Rule                                        | What it is about                                                      |
 | ------------------------------------------- | --------------------------------------------------------------------- |
-| [who-we-are](rules/who-we-are.md)           | What mainset makes                                                    |
+| [who-we-are](rules/who-we-are.md)           | What mainset makes, and what good code is to us                       |
 | [working-with-us](rules/working-with-us.md) | An agent is a critical partner: questions the request, stays in scope |
 | [tests-first](rules/tests-first.md)         | Scenarios, then tests, then code. 95% coverage in every changed file  |
 | [contributing](rules/contributing.md)       | Branches, worktrees, commits, one pull request for a chat, the merge  |

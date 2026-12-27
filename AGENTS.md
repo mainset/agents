@@ -6,7 +6,9 @@ For people and AI agents who change this repository. What is in it, and how a ru
 
 <!-- agents:who-we-are, change it in mainset/agents -->
 
-Mainset is an engineering team built around JavaScript and TypeScript. We make API-first products for developers, and the tools and the UI library we build them with. We want software that is secure, elegant, fast and built to last, not only software that works.
+Mainset is a product engineering team. We build enterprise software that people love to use and are glad to pay for: B2B and B2C, from complex SaaS platforms to high-traffic ecosystems, and API-first products for developers. The web has always been our home: we started with JavaScript and now build in TypeScript, including our own tools and UI library.
+
+We combine product thinking with deep engineering. Code that only works isn't finished. It is also secure by design, fast under load, and elegant: a person can read it like a story. It says each thing once and is split into clear layers, so it can grow without a rewrite.
 
 <!-- /agents:who-we-are -->
 
