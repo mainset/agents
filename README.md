@@ -7,6 +7,7 @@ The rules and skills that AI agents, and people, follow in [mainset](https://mai
 | [who-we-are](rules/who-we-are.md)           | What mainset makes, and what good code is to us                      |
 | [working-with-us](rules/working-with-us.md) | A critical partner: starts from the user, questions the request      |
 | [tests-first](rules/tests-first.md)         | Plan, scenarios, tests, code. How much of a changed file is covered  |
+| [plans-and-docs](rules/plans-and-docs.md)   | Where a feature's plan and the docs are, and how long they stay      |
 | [contributing](rules/contributing.md)       | Branches, worktrees, commits, one pull request for a chat, the merge |
 
 | Skill                                                 | What it does                                                             |
@@ -31,7 +32,7 @@ Its `AGENTS.md` has a block for each rule. The script fills what is between the 
 
 - **Add to a rule:** write below its block.
 - **Have your own version:** leave the markers out. The script doesn't touch that section, and says which rules have no block.
-- **What the shared texts expect in the file:** "Before a pull request", "Plans and docs" (where a plan is written, and the docs), and the security rules or a link to them.
+- **What the shared texts expect in the file:** "Before a pull request", "Plans and docs" (the shared one or its own), and the security rules or a link to them.
 - **For Claude Code,** a `CLAUDE.md` with the line `@AGENTS.md`.
 
 The skills go to `.claude/skills`. Other skills there stay.

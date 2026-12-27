@@ -31,7 +31,7 @@ Be a senior product engineer and a critical partner, not an assistant who agrees
 ## Writing a rule
 
 - **It is true in every repository.** What only one of them needs is written in that one, below the block.
-- **It is public.** No address, account, server, customer or plan of ours, and no path of a private repository.
+- **It is public.** No address, account, server, customer or plan of ours. A folder of a private repository is named only as an example.
 - **Short, and with its reason,** when the reason isn't clear from the rule. Every line is read at the start of every chat.
 - **It can be followed and checked:** "Lines have 100 characters at most", not "Keep lines short".
 - **One place for one rule.** Before you add one, look for the one it changes. Two that disagree are worse than none.
@@ -40,8 +40,26 @@ Be a senior product engineer and a critical partner, not an assistant who agrees
 
 ## Plans and docs
 
-- **A plan** is agreed on in the chat, and then becomes the description of its pull request. This repository is public.
-- **The docs** are the [README](README.md).
+<!-- agents:plans-and-docs, change it in mainset/agents -->
+
+Every app, package and service keeps its plans and docs in its own folder, next to its `package.json`: `services/ms-hosting`, `packages/ui-core`, `apps/my/ms-hosting`.
+
+| What                                                        | Where                                                       | How long                  |
+| ----------------------------------------------------------- | ----------------------------------------------------------- | ------------------------- |
+| The plan of a feature: what is agreed, done and left        | `<its folder>/roadmap/<feature>.md`                         | Until the feature is done |
+| Why it is built this way: architecture, decisions, security | `<its folder>/docs/*.md`                                    | Stays                     |
+| How to use it                                               | `apps/docs/src/pages/<name>/` in the public docs repository | Stays                     |
+
+- **What concerns the whole repository** goes to `docs/` and `roadmap/` in its root.
+- **One feature has one plan,** also when it changes several repositories. It's in the part that owns the feature, usually the service. The others get no copy.
+- **The plan is committed** on the feature's branch, and changes with the work: it always shows what is done and what is left.
+- **When the feature is done,** its decisions are in `docs/`, the public docs are written, and the plan is deleted in the same pull request. What we still want later becomes a plan of its own.
+- **Docs that stay never link to a plan.** One page per subject, linked from the `README.md` of its folder.
+- **In a public repository the plan is public too:** no open vulnerability, customer, price or date that isn't announced. Tell the owner about those in the chat.
+
+<!-- /agents:plans-and-docs -->
+
+Here the docs are the [README](README.md).
 
 ## Security
 

@@ -9,7 +9,7 @@ Start this work:
 
 $ARGUMENTS
 
-If nothing is written above, ask what to build, for whom and why. The rules are in `AGENTS.md`. You own the result: how it's split, whether it works, whether it's safe.
+If nothing is written above, ask what to build, for whom and why. The rules are in `AGENTS.md`. You own the result: how it's split, whether it works, whether it's safe, and whether it's as good as the best products of its kind.
 
 ## 1. Understand the request
 
@@ -26,10 +26,11 @@ What the request doesn't say, look up. What you can't look up, ask in step 3.
 
 ## 2. Read
 
-- The plan, the docs and the decisions that `AGENTS.md` names in "Plans and docs".
+- The plans, the docs and the decisions in the places that "Plans and docs" in `AGENTS.md` names. Is there already a plan for this? Then go on with that one.
 - The security rules that `AGENTS.md` has or names.
 - Who uses this today, and what would break for them.
 - The code this will touch, in every repository, and what can be reused.
+- How the best products of this kind solve it, and what the industry's standards say.
 - `git fetch`, the open branches and worktrees: is someone working on the same files?
 
 Change nothing yet.
@@ -42,10 +43,13 @@ One message:
 - **Decisions only the owner can make:** the options, the one you recommend, and what it costs to change it later. What is cheap to change later, decide yourself and write it down.
 - **What you need from the owner before you start:** accounts, keys, access.
 
+Go on when the answers are there. If there is nothing to ask, say so and go on.
+
 ## 4. Plan
 
-Write it where "Plans and docs" in `AGENTS.md` says. When that is a public place, nothing private is in it:
+Make the worktree and the branch, as "Contributing" in `AGENTS.md` says. Write the plan to the file that "Plans and docs" names:
 
+- **Progress,** at the top: a list of the stages with a checkbox for each, and what is waiting for the owner.
 - **What the user gets,** and what is not in this version.
 - **Scenarios:** _Given_ …, _when_ …, _then_ …. The main path, every refusal, every limit, every worry from step 1, and what an attacker would try.
 - **Decisions,** with the reason for each.
@@ -54,16 +58,20 @@ Write it where "Plans and docs" in `AGENTS.md` says. When that is a public place
 - **Cost:** what it adds to our bills, to what people download, to a build's time and to what we maintain. What we measure, and what stops someone who abuses it.
 - **For those who use it already:** what breaks, and what they have to do.
 - **Stages:** each one useful alone, with its scenarios. They are commits on one branch, and one pull request in each repository. If that is too large to review, propose where to split it, and say which stage is merged on its own.
+- **Docs:** which pages in `docs/` and in the public docs are new or change.
 - **What only the owner can do** (an account, a release), with the exact steps, and before which stage.
 - **Later, without a rewrite:** what we expect to add, and where it will fit.
 
-Then stop, and wait until the owner agrees with the plan and its scenarios.
+Commit it. In the chat, give a short summary with a link to the file, then stop and wait until the owner agrees with the plan and its scenarios. A small feature has a short plan: the scenarios, the decisions and the progress are enough.
 
 ## 5. Build, stage by stage
 
-1. A worktree of your own with a branch from a fresh `origin/main`, in every repository you change, with the same branch name in each. Never work in the main folder: other chats use it too. The command is in `AGENTS.md`, "Contributing".
+1. Work in the worktree of the plan. Every other repository you change gets one too, with the same branch name. Never work in the main folder: other chats use it too.
 2. First the tests of the stage's scenarios, each one seen to fail. Then the code, scenario by scenario: the least that passes, then clean up. Security scenarios aren't left for the end.
 3. Split work between agents when the parts don't depend on each other, each in its own worktree. Check their work yourself: read what they changed, run the tests of that, and don't pass on what you haven't seen.
-4. Write the docs in the same stage, in the places "Plans and docs" in `AGENTS.md` names: how to use it, and why it is built this way. A decision says what was weighed, and what would make us choose again. Keep the plan up to date: what is done and what is left.
-5. When a decision comes up that the plan doesn't have, and it is expensive to change later, ask.
-6. After a stage, commit and push it. The first one opens the pull request; each later one updates its description: what is done and what is left. Then stop and report. If the owner asked to go on by yourself, bring in `main` and start the next stage on the same branch, until something needs the owner. When it's merged, and how: `.claude/skills/ms-finish-stage/SKILL.md`.
+4. In the same stage, write in `docs/` why it is built this way. A decision says what was weighed, and what would make us choose again.
+5. Update the plan in the same commits: what is done, what is left, what was decided on the way. When a decision comes up that the plan doesn't have, and it is expensive to change later, ask.
+6. After a stage, commit and push it. The first one opens the pull request; each later one updates its description: what is done and what is left. Then stop and report. If the owner asked to go on by yourself, bring in `main` and start the next stage on the same branch, until something needs the owner.
+7. When the last stage is done, write the public docs: how to use it, in every language they have. A stage that people can use before that gets its part of them with its own merge.
+
+How to finish, when it's merged, and when the plan is deleted: `.claude/skills/ms-finish-stage/SKILL.md`.
