@@ -69,7 +69,7 @@ Don't deploy, publish or release, and don't ask about it: the owner often starts
 
 A deploy, a release, a publish, or a check that is started by hand:
 
-1. Run exactly the one the owner named, from `main` unless they say otherwise. If it isn't clear which one or where to, ask. A yes to one isn't a yes to the next.
+1. Run exactly the one the owner named, from `main` unless they say otherwise. A check runs on the branch of its pull request. If it isn't clear which one or where to, ask. A yes to one isn't a yes to the next.
 2. If you aren't allowed to start it, give the owner the exact steps.
 3. Watch it to its end, and look at the result: does the page open, does the service answer?
 4. Report. If it failed, show the output and what you would do, and don't start it again on your own.
