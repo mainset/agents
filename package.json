@@ -1,0 +1,15 @@
+{
+  "name": "@mainset/agents",
+  "private": true,
+  "description": "The rules and skills that AI agents and people follow in mainset's repositories",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=26.15.1"
+  },
+  "scripts": {
+    "sync": "node sync.mjs",
+    "test": "node --test",
+    "test:changed": "node --test --experimental-test-coverage --test-coverage-include=sync.mjs --test-coverage-lines=98 --test-coverage-branches=95"
+  }
+}
