@@ -179,6 +179,8 @@ describe('the skills', () => {
     sync(app);
     assert.equal(read('app/.claude/skills/start/SKILL.md'), 'Start.\n');
     assert.equal(read('app/.claude/skills/own/SKILL.md'), 'Own.\n');
+    assert.doesNotMatch(output, /own/);
+    assert.equal(sync('--check', app), 0);
   });
 });
 
@@ -300,6 +302,7 @@ describe('this repository', () => {
       const text = readFileSync(join(ROOT, 'rules', rule), 'utf8');
       for (const [, link] of text.matchAll(/\]\((?!https:)([^)]+)\)/g)) {
         assert.match(link, /^\.claude\/skills\//, `${rule}: ${link}`);
+        assert.ok(existsSync(join(ROOT, link)), `${rule}: ${link}`);
       }
     }
   });
