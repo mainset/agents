@@ -14,7 +14,7 @@
    - Before that, everything is done: the review's findings are fixed, and the small things you would name as "left" are asked about now, not after the merge.
    - Then say that it's ready: what is in each pull request, and how you would merge it. **Squash,** the usual way: one commit. **Rebase:** its commits stay, five at most, when each is a change somebody would look for or take back alone.
    - Wait for the answer, also when the request said "fix it and merge it".
-   - Both ways go in with "Rebase and merge". GitHub's "Squash and merge" would make the app the author, so squash on the branch first ([the commands](.claude/skills/ms--finish-stage/SKILL.md)).
+   - Both ways go in with "Rebase and merge". GitHub's "Squash and merge" would make the app the author, so squash on the branch first ([the commands](.claude/skills/ms-finish-stage/SKILL.md)).
    - What comes up after the merge is a new branch, with an end of its own.
 9. **After the merge:** update local `main`, and remove the branches and worktrees that are merged: yours, your agents', and those other chats left behind. What isn't merged stays. Update the plan, if the work has one.
 

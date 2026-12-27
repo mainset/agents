@@ -1,5 +1,5 @@
 ---
-name: ms--start-feature
+name: ms-start-feature
 description: Start a new feature or a new stage of one - understand the request, question it, write the plan with its scenarios, then build it test first
 argument-hint: '[what to build, for whom and why - a rough draft is fine]'
 disable-model-invocation: true
@@ -66,4 +66,4 @@ Then stop, and wait until the owner agrees with the plan and its scenarios.
 3. Split work between agents when the parts don't depend on each other, each in its own worktree. Check their work yourself: read what they changed, run the tests of that, and don't pass on what you haven't seen.
 4. Write the docs in the same stage, in the places "Plans and docs" in `AGENTS.md` names: how to use it, and why it is built this way. A decision says what was weighed, and what would make us choose again. Keep the plan up to date: what is done and what is left.
 5. When a decision comes up that the plan doesn't have, and it is expensive to change later, ask.
-6. After a stage, commit it, stop and report. If the owner asked to go on by yourself, start the next one on the same branch, until something needs the owner. Nothing is merged between stages: that comes once, when all of them are done (`.claude/skills/ms--finish-stage/SKILL.md`).
+6. After a stage, commit it, stop and report. If the owner asked to go on by yourself, start the next one on the same branch, until something needs the owner. Nothing is merged between stages: that comes once, when all of them are done (`.claude/skills/ms-finish-stage/SKILL.md`).

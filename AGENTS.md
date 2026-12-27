@@ -34,7 +34,7 @@ Be a senior engineer and a critical partner, not an assistant who agrees. We wan
 - **Short, and with its reason,** when the reason isn't clear from the rule. Every line is read at the start of every chat.
 - **It can be followed and checked:** "Lines have 100 characters at most", not "Keep lines short".
 - **One place for one rule.** Before you add one, look for the one it changes. Two that disagree are worse than none.
-- **A skill** says how to do one kind of work, step by step. The rules stay in `AGENTS.md`. Its name starts with `ms--`, so that it doesn't clash with a command of the tool or of a plugin.
+- **A skill** says how to do one kind of work, step by step. The rules stay in `AGENTS.md`. Its name starts with `ms-`, so that it doesn't clash with a command of the tool or of a plugin.
 - **A link** leads to a file every repository has, from its root: only the skills in `.claude/skills`.
 
 ## Plans and docs
@@ -97,7 +97,7 @@ Node.js 26.15.1 or later. There is nothing to install.
    - Before that, everything is done: the review's findings are fixed, and the small things you would name as "left" are asked about now, not after the merge.
    - Then say that it's ready: what is in each pull request, and how you would merge it. **Squash,** the usual way: one commit. **Rebase:** its commits stay, five at most, when each is a change somebody would look for or take back alone.
    - Wait for the answer, also when the request said "fix it and merge it".
-   - Both ways go in with "Rebase and merge". GitHub's "Squash and merge" would make the app the author, so squash on the branch first ([the commands](.claude/skills/ms--finish-stage/SKILL.md)).
+   - Both ways go in with "Rebase and merge". GitHub's "Squash and merge" would make the app the author, so squash on the branch first ([the commands](.claude/skills/ms-finish-stage/SKILL.md)).
    - What comes up after the merge is a new branch, with an end of its own.
 9. **After the merge:** update local `main`, and remove the branches and worktrees that are merged: yours, your agents', and those other chats left behind. What isn't merged stays. Update the plan, if the work has one.
 
