@@ -33,7 +33,7 @@ Read the changed files as a whole, and the code that calls them, not only the di
 - **What worked before still works,** also in features that only share a part with this one.
 - **It is secure.** What comes from outside is checked, and who asks is allowed to.
 - **It is fast under load.** No list without a limit, no request in a loop, nothing downloaded that isn't needed.
-- **It reads like a story.** Clear names, each part in its layer, nothing said twice, nothing that already exists elsewhere, no leftovers. Go through "Writing code" in `AGENTS.md`, the shared points and the repository's own.
+- **It reads like a story.** Clear names, each part in its layer, nothing said twice, nothing that already exists elsewhere, no leftovers. Go through "Writing code" in `AGENTS.md`, the shared points and the repository's own. For a screen also its rules for UI: is each part in the right place, the app or the library?
 - **Its tests would notice.** Break the behavior in your mind: does a test fail?
 - **It is private.** In a public repository, nothing private is in the diff, the commits or the pull request.
 
