@@ -53,7 +53,7 @@ Write it where "Plans and docs" in `AGENTS.md` says. When that is a public place
 - **Security:** who might attack, what stops them, what they would have if it didn't.
 - **Cost:** what it adds to our bills, to what people download, to a build's time and to what we maintain. What we measure, and what stops someone who abuses it.
 - **For those who use it already:** what breaks, and what they have to do.
-- **Stages:** each one useful alone, with its scenarios. They are commits on one branch, and one pull request in each repository. If that is too large to review, propose where to split it.
+- **Stages:** each one useful alone, with its scenarios. They are commits on one branch, and one pull request in each repository. If that is too large to review, propose where to split it, and say which stage is merged on its own.
 - **What only the owner can do** (an account, a release), with the exact steps, and before which stage.
 - **Later, without a rewrite:** what we expect to add, and where it will fit.
 
@@ -66,4 +66,4 @@ Then stop, and wait until the owner agrees with the plan and its scenarios.
 3. Split work between agents when the parts don't depend on each other, each in its own worktree. Check their work yourself: read what they changed, run the tests of that, and don't pass on what you haven't seen.
 4. Write the docs in the same stage, in the places "Plans and docs" in `AGENTS.md` names: how to use it, and why it is built this way. A decision says what was weighed, and what would make us choose again. Keep the plan up to date: what is done and what is left.
 5. When a decision comes up that the plan doesn't have, and it is expensive to change later, ask.
-6. After a stage, commit it, stop and report. If the owner asked to go on by yourself, start the next one on the same branch, until something needs the owner. Nothing is merged between stages: that comes once, when all of them are done (`.claude/skills/ms-finish-stage/SKILL.md`).
+6. After a stage, commit and push it. The first one opens the pull request; each later one updates its description: what is done and what is left. Then stop and report. If the owner asked to go on by yourself, bring in `main` and start the next stage on the same branch, until something needs the owner. When it's merged, and how: `.claude/skills/ms-finish-stage/SKILL.md`.
