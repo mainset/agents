@@ -10,6 +10,6 @@
   "scripts": {
     "sync": "node sync.mjs",
     "test": "node --test",
-    "test:changed": "node --test --experimental-test-coverage --test-coverage-include=sync.mjs --test-coverage-lines=95 --test-coverage-branches=95"
+    "test:changed": "node --test --experimental-test-coverage --test-coverage-include=sync.mjs --test-coverage-lines=98 --test-coverage-branches=95"
   }
 }

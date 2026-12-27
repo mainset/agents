@@ -2,12 +2,12 @@
 
 The rules and skills that AI agents, and people, follow in [mainset](https://mainset.io)'s repositories. Each repository keeps a copy, so it is complete on its own: for every tool that reads `AGENTS.md`, for whoever clones only that one, and in the cloud.
 
-| Rule                                        | What it is about                                                      |
-| ------------------------------------------- | --------------------------------------------------------------------- |
-| [who-we-are](rules/who-we-are.md)           | What mainset makes, and what good code is to us                       |
-| [working-with-us](rules/working-with-us.md) | An agent is a critical partner: questions the request, stays in scope |
-| [tests-first](rules/tests-first.md)         | Scenarios, then tests, then code. 95% coverage in every changed file  |
-| [contributing](rules/contributing.md)       | Branches, worktrees, commits, one pull request for a chat, the merge  |
+| Rule                                        | What it is about                                                     |
+| ------------------------------------------- | -------------------------------------------------------------------- |
+| [who-we-are](rules/who-we-are.md)           | What mainset makes, and what good code is to us                      |
+| [working-with-us](rules/working-with-us.md) | A critical partner: starts from the user, questions the request      |
+| [tests-first](rules/tests-first.md)         | Plan, scenarios, tests, code. How much of a changed file is covered  |
+| [contributing](rules/contributing.md)       | Branches, worktrees, commits, one pull request for a chat, the merge |
 
 | Skill                                                 | What it does                                                             |
 | ----------------------------------------------------- | ------------------------------------------------------------------------ |
